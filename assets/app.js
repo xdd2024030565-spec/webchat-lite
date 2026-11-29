@@ -56,7 +56,8 @@
 
   function bindFoot() {
     D().on(D().$('btnMenu'), 'click', WCL.shell.openSide);
-    D().on(D().$('btnHome'), 'click', WCL.shell.goHome);
+    D().on(D().$('btnHomeLite'), 'click', function () { WCL.shell.goHome('lite'); });
+    D().on(D().$('btnHomeLite1'), 'click', function () { WCL.shell.goHome('lite1'); });
     D().on(D().$('btnModel'), 'click', WCL.shell.openSet);
     D().on(D().$('setClose'), 'click', WCL.shell.closeMask);
     D().on(D().$('pickCancel'), 'click', WCL.shell.closeMask);

@@ -172,12 +172,20 @@
     D().toast('已清空');
   }
 
-  /* 返回网址储存首页。
-   * 默认去 lite 的线上地址；同域部署（如放在 /webchat/ 子目录）时，
-   * 优先回到上一级，避免写死域名导致换部署环境后失效。
+  /* 返回网址储存首页（lite / lite1 两个站）。
+   * target: 'lite' | 'lite1'
+   *
+   * 同域部署时优先回上一级（如放在 /webchat/ 子目录，上一级就是同域的网址站），
+   * 否则去对应的线上地址。这样换部署环境不用改代码。
    * 老设备兼容：用 location.href，失败回退 location.replace。 */
-  function goHome() {
-    var url = 'https://lite-3d8c30u.maozi.io/';
+  var HOME_URLS = {
+    lite: 'https://lite-3d8c30u.maozi.io/',
+    lite1: 'https://lite1-3d8c30u.maozi.io/'
+  };
+
+  function goHome(target) {
+    var key = (target === 'lite1') ? 'lite1' : 'lite';
+    var url = HOME_URLS[key];
     try {
       var p = String(root.location.pathname || '/');
       /* 当前在子目录里（如 /webchat/）→ 回到上一级 */
