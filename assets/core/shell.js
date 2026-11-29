@@ -172,8 +172,28 @@
     D().toast('已清空');
   }
 
+  /* 返回网址储存首页。
+   * 默认去 lite 的线上地址；同域部署（如放在 /webchat/ 子目录）时，
+   * 优先回到上一级，避免写死域名导致换部署环境后失效。
+   * 老设备兼容：用 location.href，失败回退 location.replace。 */
+  function goHome() {
+    var url = 'https://lite-3d8c30u.maozi.io/';
+    try {
+      var p = String(root.location.pathname || '/');
+      /* 当前在子目录里（如 /webchat/）→ 回到上一级 */
+      var dir = p.replace(/[^\/]*$/, '');
+      if (dir && dir !== '/') {
+        var up = dir.replace(/[^\/]+\/$/, '');
+        if (up !== dir) url = up;
+      }
+    } catch (e) { }
+    try { root.location.href = url; }
+    catch (e) { try { root.location.replace(url); } catch (e2) { } }
+  }
+
   WCL.shell = {
     switchSite: switchSite, openSet: openSet, openPick: openPick, closeMask: closeMask,
-    openSide: openSide, closeSide: closeSide, exportChat: exportChat, clearAll: clearAll
+    openSide: openSide, closeSide: closeSide, exportChat: exportChat, clearAll: clearAll,
+    goHome: goHome
   };
 })(typeof window !== 'undefined' ? window : this);
