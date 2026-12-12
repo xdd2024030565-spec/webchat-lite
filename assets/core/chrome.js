@@ -60,7 +60,7 @@
         '" data-site="' + D().esc(s.id) + '">' + D().esc(s.name) + '</button>';
     }
     box.innerHTML = h;
-    var els = box.querySelectorAll('.sbtn[data-site]');
+    var els = WCL.findAll(box, '.sbtn[data-site]');
     for (i = 0; i < els.length; i++) {
       (function (el) {
         D().on(el, 'click', function () {

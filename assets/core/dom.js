@@ -87,7 +87,7 @@
   }
 
   function lastAssistantNode() {
-    var nodes = document.querySelectorAll('#chat .msg.assistant');
+    var nodes = WCL.findAll(document, '#chat .msg.assistant');
     return nodes.length ? nodes[nodes.length - 1] : null;
   }
 

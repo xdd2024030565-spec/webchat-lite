@@ -202,3 +202,57 @@ button, input, textarea, select {
 }
 .side-foot a { color: var(--fg-dim); text-decoration: none; display: block; padding: 4px 0; }
 .side-foot a:hover { color: var(--fg); }
+
+/* ============================================================
+   老内核兜底（不依赖 CSS 自定义属性 / flex gap / sticky）
+   —— 仅当 UA 命中老 WebView（Android < 4.4.4 之类的 Chromium < 49）时
+      由 assets/komp.js 给 <html> 加 .k-comp，正常设备一行都不会命中。
+   目标：色板不塌、flex 布局不塌、侧栏能滚动、输入框能用。
+   ============================================================ */
+html.k-comp, html.k-comp body { background: #0f1115; color: #f9fafb; }
+html.k-comp body {
+  font-family: "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue",
+               "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.65;
+}
+
+/* 布局：老 flex 对 min-height/百分比组合不稳，给显式高度 */
+html.k-comp .app { display: -webkit-box; display: -ms-flexbox; display: flex; height: 100%; }
+html.k-comp .side {
+  width: 240px; -webkit-box-flex: 0; -ms-flex: 0 0 240px; flex: 0 0 240px;
+  background: #0f1115; border-right: 1px solid #2a2a2d;
+  display: -webkit-box; display: -ms-flexbox; display: flex;
+  -webkit-box-orient: vertical; -webkit-box-direction: normal;
+  -ms-flex-direction: column; flex-direction: column;
+  overflow-y: auto; -webkit-overflow-scrolling: touch;
+}
+html.k-comp .main {
+  -webkit-box-flex: 1; -ms-flex: 1 1 auto; flex: 1 1 auto;
+  display: -webkit-box; display: -ms-flexbox; display: flex;
+  -webkit-box-orient: vertical; -webkit-box-direction: normal;
+  -ms-flex-direction: column; flex-direction: column;
+  min-width: 0;
+}
+html.k-comp .chat { -webkit-box-flex: 1; -ms-flex: 1 1 auto; flex: 1 1 auto; overflow-y: auto; }
+
+/* 旧 flex 无 gap：把行内子元素的手写间距补回来 */
+html.k-comp .crow > * + *,
+html.k-comp .df > * + *,
+html.k-comp .dh > * + *,
+html.k-comp .side-top > * + * { margin-left: 6px; }
+html.k-comp .sites > * + * { margin-left: 4px; }
+
+/* 侧栏 / 面板滚动，避免老内核把内容撑出血 */
+html.k-comp .side-list { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+html.k-comp .dialog, html.k-comp .db { max-height: 82vh; overflow-y: auto; }
+
+/* 圆角胶囊 & 卡片：老内核没有 backdrop-filter，给不透明底 */
+html.k-comp .mask { background: rgba(0, 0, 0, .55); }
+html.k-comp .chip, html.k-comp .sbtn, html.k-comp .btn { border-radius: 999px; }
+html.k-comp .cbox { background: #1b1b1c; border: 1px solid #2a2a2d; border-radius: 12px; }
+
+/* 输入：老内核 textarea 高度不会被 flex 撑开，给固定行高 */
+html.k-comp #input { display: block; width: 100%; min-height: 40px; font-size: 15px; line-height: 1.6; }
+
+/* 阴影一律去掉（墨水屏也能少一次重绘） */
+html.k-comp * { box-shadow: none !important; }

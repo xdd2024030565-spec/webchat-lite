@@ -54,7 +54,7 @@
   function bindSide() {
     var box = D().$('sessList'), i;
     if (!box) return;
-    var els = box.querySelectorAll('.sess[data-id]');
+    var els = WCL.findAll(box, '.sess[data-id]');
     for (i = 0; i < els.length; i++) {
       (function (el) {
         D().on(el, 'click', function () {
@@ -65,7 +65,7 @@
         });
       })(els[i]);
     }
-    els = box.querySelectorAll('.sdel[data-del]');
+    els = WCL.findAll(box, '.sdel[data-del]');
     for (i = 0; i < els.length; i++) {
       (function (el) {
         D().on(el, 'click', function (e) {
@@ -77,7 +77,7 @@
         });
       })(els[i]);
     }
-    els = box.querySelectorAll('.sess[data-rid]');
+    els = WCL.findAll(box, '.sess[data-rid]');
     for (i = 0; i < els.length; i++) {
       (function (el) {
         D().on(el, 'click', function () {
@@ -154,7 +154,7 @@
   }
 
   function bindWelcome() {
-    var els = document.querySelectorAll('#chat .card[data-q]');
+    var els = WCL.findAll(document, '#chat .card[data-q]');
     for (var i = 0; i < els.length; i++) {
       (function (el) {
         D().on(el, 'click', function () {
@@ -169,7 +169,7 @@
   }
 
   function bindActs() {
-    var els = document.querySelectorAll('#chat .acts button[data-act]');
+    var els = WCL.findAll(document, '#chat .acts button[data-act]');
     for (var i = 0; i < els.length; i++) {
       (function (el) {
         D().on(el, 'click', function () {
@@ -204,11 +204,11 @@
   // 流式期间只改最后一个助手节点，避免整段重排
   function paintStream(slot) {
     var el = ST.lastAsstEl;
-    if (!el || !el.querySelector) { el = D().lastAssistantNode(); ST.lastAsstEl = el; }
+    if (!el || !el.getElementsByTagName) { el = D().lastAssistantNode(); ST.lastAsstEl = el; }
     if (!el) return;
-    var body = el.querySelector('.body') || el;
+    var body = WCL.find(el, '.body') || el;
     if (slot.reasoning) {
-      var think = body.querySelector('details.think');
+      var think = WCL.find(body, 'details.think');
       if (!think) {
         var tmp = document.createElement('div');
         tmp.innerHTML = thinkHtml(slot.reasoning, true, 'cur');
@@ -216,13 +216,13 @@
         body.insertBefore(node, body.firstChild);
         think = node;
       } else {
-        var tb = think.querySelector('.tb');
+        var tb = WCL.find(think, '.tb');
         if (tb) tb.innerHTML = D().esc(slot.reasoning);
-        var sm = think.querySelector('summary');
+        var sm = WCL.find(think, 'summary');
         if (sm) sm.innerHTML = WCL.chrome.thinkLabel(true, String(slot.reasoning).length);
       }
     }
-    var box = body.querySelector('.md');
+    var box = WCL.find(body, '.md');
     if (box && !slot._err) box.innerHTML = md(slot.content);
   }
 

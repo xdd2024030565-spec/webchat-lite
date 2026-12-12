@@ -68,7 +68,7 @@
 
   function bindSettings() {
     var site = ST.site, i;
-    var els = document.querySelectorAll('#setBody .ditem[data-model]');
+    var els = WCL.findAll(document, '#setBody .ditem[data-model]');
     for (i = 0; i < els.length; i++) {
       (function (el) {
         D().on(el, 'click', function () {
@@ -124,7 +124,7 @@
       if (body) body.innerHTML = '<div class="grp-empty">还没有拉到网页版对话</div>';
     } else {
       if (body) body.innerHTML = pickHtml();
-      var els = document.querySelectorAll('#pickBody .ditem[data-rid]');
+      var els = WCL.findAll(document, '#pickBody .ditem[data-rid]');
       for (var i = 0; i < els.length; i++) {
         (function (el) {
           D().on(el, 'click', function () {

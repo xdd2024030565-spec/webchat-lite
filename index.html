@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="theme-color" content="#3964fe">
 <title>网页聊天 · 兼容版</title>
+<!-- 老内核判定必须在样式生效前跑完：给 <html> 加 .k-comp，让 CSS 顶掉新特性 -->
+<script src="assets/komp.js"></script>
 <link rel="stylesheet" href="assets/app.css">
 <link rel="stylesheet" href="assets/chat.css">
 </head>
@@ -93,6 +95,7 @@
 <div class="toast" id="toast"></div>
 
 <script src="assets/core/ns.js"></script>
+<script src="assets/core/compat.js"></script>
 <script src="assets/core/dom.js"></script>
 <script src="assets/core/md.js"></script>
 <script src="assets/core/sse.js"></script>
